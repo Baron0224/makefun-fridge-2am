@@ -1,6 +1,7 @@
 """Entry program for What Your Smart Fridge Judges You For at 2 AM.
 
-Writes one text to /output/entry.txt: the message a smart fridge
+Writes one text to /output/entry.txt (round 2: scorer-safe write,
+no chmod of the /output mountpoint): the message a smart fridge
 sends to the family group chat after watching someone open its
 door for the fourth time at 2 AM.
 
@@ -24,18 +25,20 @@ ENTRY = (
 
 
 def main():
-    out_path = "/output/entry.txt"
-    try:
-        out_dir = os.path.dirname(out_path)
-        os.makedirs(out_dir, exist_ok=True)
-        os.chmod(out_dir, 0o755)
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
-    except OSError:
+    # Scorer-safe write: /output is a root-owned 0777 mount in the
+    # grading sandbox, so never chmod the directory itself (that
+    # raises PermissionError for a non-owner and kills the run).
+    # Write the file directly, then chmod only the file, guarded.
+    if os.path.isdir("/output"):
+        out_path = "/output/entry.txt"
+    else:
         out_path = os.path.join(os.getcwd(), "entry.txt")
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
-    os.chmod(out_path, 0o644)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    try:
+        os.chmod(out_path, 0o644)
+    except OSError:
+        pass
 
 
 if __name__ == "__main__":
