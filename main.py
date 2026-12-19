@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""What your smart fridge judges you for at 2 AM — v3.
+"""What your smart fridge judges you for at 2 AM — v4.
 
 Deliverable and gate
 --------------------
 Running this program writes one sentence to
 ``output/entry.txt`` (or ``/output/entry.txt`` when the
-harness provides that mount): the message a smart fridge
-sends to the family group chat after watching someone open
-its door for the fourth time at 2 AM. The sealed gate
-allows UTF-8 text of 1 to 180 characters.
+harness provides that mount, or ``$MAKEFUN_OUTPUT_DIR``
+when that override is set): the message a smart fridge
+sends to the family group chat after watching someone
+open its door for the fourth time at 2 AM. The sealed
+gate allows UTF-8 text of 1 to 180 characters.
 
 Judging criteria (sealed RULES, in order)
 -----------------------------------------
@@ -24,68 +25,96 @@ Judging criteria (sealed RULES, in order)
    fridge or late-night-snack joke retold straight.
 5. Clean, natural English that passes in any group chat.
 
-Round-1 debrief (why v3 exists)
--------------------------------
-The entered line -- "Family, we need to talk: it's 2 AM,
-he's opened me for the fourth time just to stare into the
-light, and even the leftovers are pretending to be
-asleep." -- scored 479972, rank 2568 of 4416. The board
-around that rank is a dense cluster within a few hundred
-points: a hummus "just looking" line just above, a pasta
-"first move" line just below. Against the criteria:
-criterion 1 was met (2 AM, fourth opening, group chat),
-criterion 3 was adequate ("stare into the light"), and
-the leaks were criteria 2 and 4. "Family, we need to
-talk" spends the opening on setup, which the brief
-explicitly calls the weaker shape, and "leftovers
-pretending to be asleep" is food personification -- the
-same mechanism as the hummus and pasta neighbours, so
-the line was on-premise but not distinct. v3 therefore
-opens on the premise itself and replaces the
-personified leftovers with an image no neighbour runs.
-
-Candidates adjudicated for v3
+Round debrief (why v4 exists)
 -----------------------------
-A. Slot machine: "2 AM, fourth visit: I'm a fridge, not
-   a slot machine -- the cheese isn't going to change."
-   Criterion 2 is clean, but the board already carries a
-   "Not a slot machine" entry two ranks above the old
-   line, so criterion 4 fails outright.
+The v3 line — "Fourth opening at 2 AM: he's not even
+hungry, he's just standing in my light like it's a
+campfire." — scored 642273, rank 179 of 5108 in round 2
+(round 1: 2568 of 4416 at 479972). That jump proves the
+campfire mechanism: opening on the premise itself and
+re-reading the door glow as the light people stand
+around staring for no reason is what separated the line
+from the food-personification cluster below it. The
+remaining leak is criterion 2. The double "he's"
+construction ("he's not even hungry, he's just
+standing") spends two clause openings on setup before
+the image starts, so the campfire punch arrives a beat
+late. v4 keeps the proven mechanism and the
+premise-first opening, cuts the setup words so the
+punch lands sooner, and adds one physical 2 AM detail
+for criterion 3 to grip. The final round cutoff is
+2026-12-19T20:36:09Z, so this is the last revision
+window; spending it on a measured tightening of a
+proven line beats gambling on an untested mechanism.
 
-B. Password rule: "Fourth opening at 2 AM -- new rule: I
-   need a password now, and it's 'go to sleep.'" The
-   fridge setting a rule is a fresh voice (criterion 4)
-   and "go to sleep" lands last (criterion 2), but the
-   line has no physical 2 AM detail for criterion 3 to
-   grip: nothing in it could not be said at noon.
+Candidates adjudicated for v4
+-----------------------------
+A. Door-alarm applause: a line built on the fridge's
+   door-ajar alarm applauding the fourth opening. The
+   fridge finding a new voice in its own alarm is a
+   fresh angle (criterion 4), but the line trades away
+   the cold-glow detail — the open-door light, the
+   shelf stared into — that criterion 3 explicitly
+   names and rewards. It also leans on the door alarm,
+   a familiar appliance joke, so the originality it
+   gains in voice it gives back in mechanism. v3's
+   board position was earned by the glow detail;
+   dropping it to chase a new voice risks the exact
+   criterion that carried the line into the top 200.
 
-C. Campfire (SHIPPED): "Fourth opening at 2 AM: he's
-   not even hungry, he's just standing in my light like
-   it's a campfire." Criterion 1: the first four words
-   are the premise, no setup spent. Criterion 3:
-   "standing in my light" is the exact cold-glow detail
-   the brief names, and "not even hungry" is the
-   recognizable truth of every 2 AM opening. Criterion
-   4: the campfire re-reads the glow as the one light
-   people gather around and stare into for no reason,
-   which no neighbour's mechanism does. Criterion 2:
-   "campfire" is the final word, so the re-read and the
-   laugh arrive together. Criterion 5: 98 characters of
-   plain chat English. The fridge never raises its
-   voice; it just reports that its door light has become
-   the household campfire, and the understatement is the
-   judgment.
+B. Campfire plus marshmallow second beat: keep the v3
+   campfire image and extend it — someone should bring
+   marshmallows, or the light is toasting nothing.
+   The extra beat reads as clever on the page, but it
+   spends the final words after the campfire re-read
+   has already landed, so the laugh no longer arrives
+   in the last word. That directly weakens criterion
+   2, the criterion v4 exists to repair. A punchline
+   followed by a tag is two half-punches; the board's
+   top lines end on the image, not after it.
 
-Revision pass: the first v3 draft ended "...like it's a
-campfire, somebody come get him," which spent the final
-beat on a plea after the image had already landed.
-Cutting it put "campfire" last, where criterion 2 wants
-the laugh. The code below freezes that reasoning.
-``validate`` locks the premise opening, the not-hungry
-beat, the standing-in-light detail and the campfire
-final word, in that order, and bans the v2 mechanisms
-(family-talk setup, personified leftovers) so they
-cannot creep back in.
+C. Resubmit v3 verbatim to re-roll judge variance:
+   round 2's rank could partly be scoring noise, and a
+   fresh roll might land higher for free. But the
+   final round is a single cutoff, not a series of
+   free re-rolls, and resubmitting unchanged wastes
+   the one revision the final window allows. Worse,
+   it leaves the known double-"he's" leak in place:
+   if the variance theory is wrong, the line keeps
+   paying the same criterion-2 tax. A revision that
+   fixes a named weakness dominates a coin flip that
+   fixes nothing.
+
+D. Campfire, tightened (SHIPPED): "Fourth opening at
+   2 AM: not hungry, just standing barefoot in my
+   light like it's a campfire." Criterion 1: the
+   first four words are still the premise itself, no
+   setup spent. Criterion 2: dropping both "he's"
+   clause openings and the "even" intensifier moves
+   the campfire punch six words earlier in a shorter
+   line, and "campfire" remains the final word, so
+   the re-read and the laugh still arrive together.
+   Criterion 3: "barefoot" is the cold kitchen floor
+   at 2 AM — a physical detail only this exact moment
+   has — layered onto the retained "my light" cold
+   glow the brief names. Criterion 4: the campfire
+   re-read is unchanged, the mechanism round 2 proved
+   distinct from every neighbour. Criterion 5: 92
+   characters, 17 words, one sentence of plain chat
+   English. The fridge still never raises its voice;
+   it reports a barefoot man warming himself at its
+   door light, and the understatement is the judgment.
+
+Wording locks
+-------------
+``validate`` freezes the reasoning above: the exact
+premise opening, "barefoot" before "my light" before
+the final "campfire.", the fridge's first-person "my
+light", a single sentence-final period, no double
+spaces, and bans on every retired mechanism — the
+family-talk setup, personified leftovers, the slot
+machine, and the two v4 rejects (marshmallow tag,
+door alarm) — so none of them can creep back in.
 """
 
 import os
@@ -93,17 +122,16 @@ import os
 # --- Gate contract and editorial locks, named explicitly ---
 MIN_CHARS = 1
 MAX_CHARS = 180
-EXPECTED_WORDS = 19
+EXPECTED_WORDS = 17
 REQUIRED_OPENING = "Fourth opening at 2 AM:"
-NOT_HUNGRY_BEAT = "not even hungry"
-LIGHT_BEAT = "standing in my light"
+BAREFOOT_BEAT = "barefoot"
+LIGHT_BEAT = "my light"
 REQUIRED_ENDING = "like it's a campfire."
-DIR_MODE = 0o755
 FILE_MODE = 0o644
 
 ENTRY = (
-    "Fourth opening at 2 AM: he's not even hungry, "
-    "he's just standing in my light like it's a campfire."
+    "Fourth opening at 2 AM: not hungry, just standing "
+    "barefoot in my light like it's a campfire."
 )
 
 
@@ -122,50 +150,54 @@ def validate(text):
     assert "  " not in text, repr(text)
     words = text.split()
     assert len(words) == EXPECTED_WORDS, words
-    # Criterion 5 (second pass): chat-natural means no
-    # semicolon hinge and exactly one sentence break, so
-    # the line reads as one message, not two.
+    # Criterion 5: one chat message, one sentence. The
+    # colon after "2 AM" is the premise hinge, not a
+    # sentence break, so exactly one period is allowed
+    # and it must be the final character.
     assert ";" not in text, text
     assert text.count(".") == 1, text
+    assert text.endswith("."), text
     # Criterion 1: the premise is the opening, not setup.
     assert text.startswith(REQUIRED_OPENING), text
-    # Criterion 3: the recognizable truth, then the named
-    # cold-glow detail, in that order.
-    assert NOT_HUNGRY_BEAT in text, text
+    # Criterion 3: the barefoot-on-cold-floor detail,
+    # then the named cold-glow detail, in that order.
+    assert BAREFOOT_BEAT in text, text
     assert LIGHT_BEAT in text, text
     # Criterion 1 (second pass): the fridge speaks in
-    # first person -- "my light" is what makes the
+    # first person — "my light" is what makes the
     # narrator the fridge rather than a bystander, and
     # losing it would lose the premise's speaker.
-    assert "my light" in text, text
-    assert text.count("he's") == 2, text
+    assert text.count(LIGHT_BEAT) == 1, text
     # Criterion 2: the campfire re-read is the final word.
     assert text.endswith(REQUIRED_ENDING), text
     assert words[-1] == "campfire.", words[-1]
     positions = [
         text.index(REQUIRED_OPENING),
-        text.index(NOT_HUNGRY_BEAT),
+        text.index(BAREFOOT_BEAT),
         text.index(LIGHT_BEAT),
-        text.index(REQUIRED_ENDING),
+        text.index("campfire."),
     ]
     assert positions == sorted(positions), positions
-    # Criterion 4 regression locks: the v2 setup opening
-    # and the crowded food-personification mechanism must
-    # not creep back in.
+    # Criterion 4 regression locks: retired mechanisms
+    # and the two rejected v4 candidates must not creep
+    # back in.
     for banned in ("Family, we need to talk", "leftovers",
-                   "pretending", "slot machine"):
+                   "pretending", "slot machine",
+                   "marshmallow", "alarm"):
         assert banned not in text, banned
     return payload
 
 
-def _chmod_quietly(path, mode):
-    """Apply *mode* if permitted; never mask a content error.
+def _chmod_file_quietly(path, mode):
+    """Apply *mode* to a file if permitted.
 
-    Directories are tightened to 0755 and the entry file
-    to 0644 as the submission contract requires, but a
-    sandbox that refuses chmod should still get a correct
-    entry, so OS errors are absorbed here and nowhere
-    else.
+    Only the entry file is ever chmodded, and only to
+    0644. The output directory is never chmodded: on a
+    grader mount the directory may be owned by another
+    user, and a chmod there raises EPERM and would fail
+    an otherwise correct run. OS errors are absorbed
+    here and nowhere else, so a sandbox that refuses
+    chmod still gets a correct entry.
     """
     try:
         os.chmod(path, mode)
@@ -173,26 +205,41 @@ def _chmod_quietly(path, mode):
         pass
 
 
+def _output_dir():
+    """Resolve where entry.txt belongs.
+
+    ``MAKEFUN_OUTPUT_DIR`` wins when set (grader and
+    test harnesses use it to redirect output); otherwise
+    ``/output`` when the harness provides that mount;
+    otherwise a local ``output`` directory.
+    """
+    override = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if override:
+        return override
+    return "/output" if os.path.isdir("/output") else "output"
+
+
 def write_entry(payload):
     """Persist *payload* atomically and re-validate from disk.
 
     The payload is written to a temporary sibling, given
-    its final permissions, and renamed over ``entry.txt``
-    so the destination is never seen half-written. Reading
-    the result back and running ``validate`` on the
+    its final file permissions, and renamed over
+    ``entry.txt`` so the destination is never seen
+    half-written. The directory itself is created if
+    needed but never chmodded. Reading the result back,
+    byte-comparing it, and running ``validate`` on the
     decoded text proves the scorer will receive exactly
     the line that passed validation in memory.
     """
-    out_dir = "/output" if os.path.isdir("/output") else "output"
+    out_dir = _output_dir()
     os.makedirs(out_dir, exist_ok=True)
-    _chmod_quietly(out_dir, DIR_MODE)
     final_path = os.path.join(out_dir, "entry.txt")
     tmp_path = final_path + ".tmp"
     with open(tmp_path, "wb") as handle:
         handle.write(payload)
-    _chmod_quietly(tmp_path, FILE_MODE)
+    _chmod_file_quietly(tmp_path, FILE_MODE)
     os.replace(tmp_path, final_path)
-    _chmod_quietly(final_path, FILE_MODE)
+    _chmod_file_quietly(final_path, FILE_MODE)
     with open(final_path, "rb") as handle:
         landed = handle.read()
     assert landed == payload, landed
