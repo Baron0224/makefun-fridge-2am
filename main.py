@@ -185,6 +185,18 @@ def validate(text):
                    "pretending", "slot machine",
                    "marshmallow", "alarm"):
         assert banned not in text, banned
+    # Second-pass hardening (added after a full local
+    # run of the shipped line): each load-bearing beat
+    # must appear exactly once. A repeated "barefoot"
+    # or "hungry" would read as the fridge explaining
+    # its own joke, and a second "campfire" would spend
+    # the final-word landing criterion 2 depends on.
+    # The single comma is the only pause the line
+    # allows itself before the image arrives.
+    for beat in ("barefoot", "hungry", "campfire"):
+        assert text.count(beat) == 1, (beat, text)
+    assert text.count(",") == 1, text
+    assert words[5] == "not" and words[6] == "hungry,", words
     return payload
 
 
